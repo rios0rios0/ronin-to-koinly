@@ -38,7 +38,7 @@ crypto tax and portfolio tracking tool.
 ## Technology Stack
 
 - **Language**: Go 1.27+
-- **HTTP client**: [`github.com/go-resty/resty/v2`](https://github.com/go-resty/resty) v2.17.2
+- **HTTP client**: [`github.com/go-resty/resty/v2`](https://github.com/go-resty/resty) (version pinned in `go.mod`)
 - **Indirect dependency**: `golang.org/x/net`
 
 ## Build, Test, and Run Commands
@@ -48,15 +48,13 @@ All quality gate commands use the shared Makefile from `~/Development/github.com
 ```bash
 make build        # Build binary to bin/ronin-to-koinly (stripped)
 make debug        # Debug build (no optimizations)
+make build-musl   # Static build with musl-gcc
 make run          # Run via go run
 make install      # Build and copy to ~/.local/bin/
 
 make lint         # Run golangci-lint (via pipelines)
 make test         # Run test suite (via pipelines)
 make sast         # Run full SAST suite: CodeQL, Semgrep, Trivy, Hadolint, Gitleaks
-
-go mod download   # Install dependencies
-go mod tidy       # Remove unused dependencies
 ```
 
 The shared makefiles are included optionally from `SCRIPTS_DIR`. Without that checkout, `make lint`,
@@ -66,9 +64,9 @@ The shared makefiles are included optionally from `SCRIPTS_DIR`. Without that ch
 
 - **Single-file CLI**: all logic lives in `cmd/ronin-to-koinly/main.go`; there are no sub-packages yet.
 - **Transaction struct** mirrors the Koinly CSV column layout (Date, SentAmount/Currency, ReceivedAmount/Currency, FeeAmount/Currency, Tag).
-- **HTTP → CSV pipeline**: `resty` client fetches JSON from the Ronin API → data is unmarshalled
-  into `[]Transaction` → written row-by-row to `koinly_transactions.csv` via the standard
-  `encoding/csv` writer.
+- **HTTP → CSV pipeline**: `resty` client fetches JSON from the Ronin API → unmarshal into
+  `[]Transaction` (not implemented yet: `main` discards the response) → rows written to
+  `koinly_transactions.csv` via the standard `encoding/csv` writer.
 - Date values are formatted as `2006-01-02 15:04:05` (Go reference time) to match Koinly's
   expected input.
 
@@ -111,15 +109,6 @@ authenticating with the `CLAUDE_CODE_OAUTH_TOKEN` secret.
   library-style functions.
 - Output CSV file is always named `koinly_transactions.csv` and written to the current working
   directory.
-
-## Common Tasks
-
-| Task | Command |
-|------|---------|
-| Add a dependency | `go get <module>@<version>` |
-| Remove unused dependencies | `go mod tidy` |
-| Check for outdated deps | `go list -u -m all` |
-| Static musl build | `make build-musl` |
 
 ## Troubleshooting
 

@@ -26,7 +26,7 @@ The include path is `SCRIPTS_DIR` (override with `make lint SCRIPTS_DIR=<path>`)
 
 ## Architecture
 
-Single-file CLI at `cmd/ronin-to-koinly/main.go`. The pipeline is: resty HTTP client fetches JSON from Ronin API -> unmarshals into `[]Transaction` -> writes to `koinly_transactions.csv` in the current working directory via `encoding/csv`.
+Single-file CLI at `cmd/ronin-to-koinly/main.go`. The intended pipeline is: resty HTTP client fetches JSON from the Ronin API -> unmarshals into `[]Transaction` -> writes `koinly_transactions.csv` in the current working directory via `encoding/csv`. The unmarshal step does not exist yet: `main` discards the response, so the CSV currently contains only the header row.
 
 The `Transaction` fields and the CSV header in `writeCSV` follow Koinly's column order; dates are written as `2006-01-02 15:04:05`. Changing either changes the import format.
 
