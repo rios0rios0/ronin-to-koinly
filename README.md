@@ -53,6 +53,8 @@ A Go application that reads transaction data from the Ronin wallet API and expor
 
 3. The application will create a `koinly_transactions.csv` file in the current directory with the transaction data.
 
+> **Note:** parsing the API response is not implemented yet. The response is discarded, so the generated CSV currently contains only the header row.
+
 ## Example Output
 
 Here is an example of the CSV output:
