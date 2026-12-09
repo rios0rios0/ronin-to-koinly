@@ -22,6 +22,14 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.3.11] - 2026-12-09
+
+### Changed
+
+- refreshed `AGENTS.md`, `.github/copilot-instructions.md`, and `README.md` to state that the API response is not unmarshalled yet, so the CSV contains only the header row
+- trimmed generic Go commands and the pinned `resty` version from `.github/copilot-instructions.md`, and removed Python and JavaScript asides from `.github/skills/code-review/SKILL.md`
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.3.10] - 2026-11-25
 
 ### Changed
