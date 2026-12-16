@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.3.12] - 2026-12-16
+
+### Changed
+
+- changed the Go module `golang.org/x/net` from `v0.63.0` to `v0.65.0`
+- changed the Go version from `1.27.4` to `1.27.5`
+
 ## [0.3.11] - 2026-12-09
 
 ### Changed
