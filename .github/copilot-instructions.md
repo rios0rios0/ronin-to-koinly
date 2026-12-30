@@ -43,7 +43,7 @@ crypto tax and portfolio tracking tool.
 
 ## Build, Test, and Run Commands
 
-All quality gate commands use the shared Makefile from `~/Development/github.com/rios0rios0/pipelines`. Always use Makefile targets instead of calling tool binaries directly:
+All quality gate commands use the shared Makefile from `~/Development/github.com/rios0rios0/pipelines`. Use the Makefile targets instead of calling the tool binaries directly, because the shared targets load each tool's configuration:
 
 ```bash
 make build        # Build binary to bin/ronin-to-koinly (stripped)
